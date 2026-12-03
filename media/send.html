@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>loading…<script>
+fetch('ramki_4_video.mp4').then(r=>r.blob()).then(b=>{
+  if(window.opener){window.opener.postMessage({vid:b},'https://www.threads.com');document.body.textContent='sent '+b.size;setTimeout(()=>window.close(),800);}
+  else document.body.textContent='no opener';
+}).catch(e=>document.body.textContent='err '+e);
+</script>
