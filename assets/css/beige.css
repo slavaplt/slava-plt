@@ -215,3 +215,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 .clip--wide .clip__cap,.clip--wide::after{display:none}
 @media(max-width:640px){.head{grid-template-columns:1fr}.head>.btn,.head .arrows{grid-column:1;grid-row:auto;justify-self:start}}
+/* Insta360 отдельным блоком */
+.i360{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.i360 .pay{margin:18px 0}
+.i360__price{color:var(--mute);margin-bottom:20px}
+@media(max-width:760px){.i360{grid-template-columns:1fr}.i360__clip{max-width:300px}}
+/* шоурил больше не нужен */
+.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}

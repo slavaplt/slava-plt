@@ -14,9 +14,9 @@
     `<span class="clip__play" aria-hidden="true">▶</span>` +
     `<span class="clip__cap"><small>${esc(w.tag)}</small>${esc(w.title)}</span></button>`;
 
-  $('.showreel__grid').innerHTML = (S.showreel || []).map(w => clip(w)).join('');
-  $('.reels').innerHTML = S.works.map(w => clip(w)).join('');
-  const wide = S.wide.concat([{ id: 'insta360', tag: 'Insta360 · съёмка 360°', title: 'Камчатка: монтаж с камеры Insta360', text: 'Повороты камеры, облёты и «невидимая палка». Вертикаль и горизонталь из одной съёмки.' }]);
+  $('.reels').innerHTML = (S.showreel || []).concat(S.works).map(w => clip(w)).join('');
+  $('.i360__clip').innerHTML = clip({ id: 'insta360', tag: 'Insta360 · съёмка 360°', title: 'Камчатка: монтаж с камеры Insta360' });
+  const wide = S.wide;
   $('.wide').innerHTML = wide.map(w =>
     `<div class="wide__item">${clip(w, 'clip--wide')}<div><small>${esc(w.tag)}</small><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div></div>`).join('');
 
