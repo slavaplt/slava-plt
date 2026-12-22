@@ -67,11 +67,11 @@
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }), { threshold: .15 });
   $$('.reveal').forEach(el => rio.observe(el));
 
-  // первый экран: при прокрутке волосы улетают вверх поверх сайта, потом удивлённое фото
+  // первый экран: при прокрутке под волосами сразу удивлённое фото, волосы улетают вверх поверх сайта
   (() => {
     const fig = $('.hero__photo'), hair = $('.hero__hair');
     if (!fig || !hair || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const first = $('.hp--first', fig), shock = $('.hp--shock', fig);
+    const first = $('.hp--first', fig);
     const cl = (v) => Math.min(1, Math.max(0, v));
     const seg = (p, a, b) => cl((p - a) / (b - a));
     const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -86,7 +86,6 @@
       const h = ease(seg(p, .05, .6));
       hair.style.opacity = h > .85 ? 1 - seg(h, .85, 1) : swap;
       hair.style.transform = `translateY(${-h * 260}%) rotate(${-h * 10}deg) scale(${1 + h * .15})`;
-      shock.style.opacity = ease(seg(p, .55, .8));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     addEventListener('scroll', ask, { passive: true });

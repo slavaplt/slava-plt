@@ -65,7 +65,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__photo{position:relative;border-radius:28px;overflow:hidden;background:var(--sand);aspect-ratio:3/2}
 .hero__photo img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
 .hero__photo .hp{position:absolute;inset:0}
-.hero__photo .hp--shock{opacity:0}
 .hero__photo .hp--first{position:relative}
 .hero__media{position:relative}
 .hero__hair{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:30;pointer-events:none;opacity:0;will-change:transform,opacity;transform-origin:50% 20%}
