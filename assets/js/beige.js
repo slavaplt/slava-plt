@@ -67,6 +67,35 @@
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }), { threshold: .15 });
   $$('.reveal').forEach(el => rio.observe(el));
 
+  // первый экран: фото -> без волос (волосы улетают вверх) -> удивлённое
+  (() => {
+    const pin = $('.hero-pin'), fig = $('.hero__photo');
+    if (!pin || !fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const first = $('.hp--first', fig), hair = $('.hp--hair', fig), back = $('.hp--back', fig), shock = $('.hp--shock', fig);
+    const cl = (v) => Math.min(1, Math.max(0, v));
+    const seg = (p, a, b) => cl((p - a) / (b - a));
+    const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    let raf = 0;
+    const draw = () => {
+      raf = 0;
+      const desk = innerWidth > 860 && innerHeight >= 720;
+      let p;
+      if (desk) p = (72 - pin.getBoundingClientRect().top) / 900;
+      else p = scrollY / Math.max(600, $('.hero').offsetHeight - fig.offsetHeight - 80);
+      p = cl(p);
+      first.style.setProperty('--w', `${ease(seg(p, .04, .28)) * 118 - 18}%`);
+      back.style.opacity = 1 - seg(p, .3, .4);
+      const h = ease(seg(p, .3, .68));
+      hair.style.transform = `translateY(${-h * 105}%) rotate(${-h * 4}deg)`;
+      hair.style.opacity = 1 - seg(h, .7, 1);
+      shock.style.opacity = ease(seg(p, .72, .86));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    draw();
+  })();
+
   // шапка
   const top = $('.top');
   addEventListener('scroll', () => top.classList.toggle('is-scrolled', scrollY > 10), { passive: true });
