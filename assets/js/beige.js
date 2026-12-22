@@ -67,27 +67,26 @@
   const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } }), { threshold: .15 });
   $$('.reveal').forEach(el => rio.observe(el));
 
-  // первый экран: фото -> без волос (волосы улетают вверх) -> удивлённое
+  // первый экран: при прокрутке волосы улетают вверх поверх сайта, потом удивлённое фото
   (() => {
-    const pin = $('.hero-pin'), fig = $('.hero__photo');
-    if (!pin || !fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const first = $('.hp--first', fig), hair = $('.hp--hair', fig), shock = $('.hp--shock', fig);
+    const fig = $('.hero__photo'), hair = $('.hero__hair');
+    if (!fig || !hair || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const first = $('.hp--first', fig), shock = $('.hp--shock', fig);
     const cl = (v) => Math.min(1, Math.max(0, v));
     const seg = (p, a, b) => cl((p - a) / (b - a));
     const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     let raf = 0;
     const draw = () => {
       raf = 0;
-      const desk = innerWidth > 860 && innerHeight >= 720;
-      let p;
-      if (desk) p = (72 - pin.getBoundingClientRect().top) / 900;
-      else p = scrollY / Math.max(600, $('.hero').offsetHeight - fig.offsetHeight - 80);
-      p = cl(p);
-      first.style.opacity = 1 - seg(p, .03, .1);
-      const h = ease(seg(p, .06, .55));
-      hair.style.transform = `translateY(${-h * 105}%) rotate(${-h * 4}deg)`;
-      hair.style.opacity = 1 - seg(h, .7, 1);
-      shock.style.opacity = ease(seg(p, .64, .8));
+      // весь эффект укладывается в первые ~45% высоты фото прокрутки, сайт при этом листается как обычно
+      const range = Math.max(260, fig.offsetHeight * .75);
+      const p = cl(scrollY / range);
+      const swap = seg(p, .02, .1);
+      first.style.opacity = 1 - swap;
+      const h = ease(seg(p, .05, .6));
+      hair.style.opacity = h > .85 ? 1 - seg(h, .85, 1) : swap;
+      hair.style.transform = `translateY(${-h * 260}%) rotate(${-h * 10}deg) scale(${1 + h * .15})`;
+      shock.style.opacity = ease(seg(p, .55, .8));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     addEventListener('scroll', ask, { passive: true });
