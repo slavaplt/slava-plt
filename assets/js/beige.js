@@ -83,8 +83,8 @@
       if (desk) p = (72 - pin.getBoundingClientRect().top) / 900;
       else p = scrollY / Math.max(600, $('.hero').offsetHeight - fig.offsetHeight - 80);
       p = cl(p);
-      first.style.opacity = p > .02 ? 0 : 1;
-      const h = ease(seg(p, .05, .55));
+      first.style.opacity = 1 - seg(p, .03, .1);
+      const h = ease(seg(p, .06, .55));
       hair.style.transform = `translateY(${-h * 105}%) rotate(${-h * 4}deg)`;
       hair.style.opacity = 1 - seg(h, .7, 1);
       shock.style.opacity = ease(seg(p, .64, .8));
