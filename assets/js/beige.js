@@ -71,7 +71,7 @@
   (() => {
     const pin = $('.hero-pin'), fig = $('.hero__photo');
     if (!pin || !fig || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const first = $('.hp--first', fig), hair = $('.hp--hair', fig), back = $('.hp--back', fig), shock = $('.hp--shock', fig);
+    const first = $('.hp--first', fig), hair = $('.hp--hair', fig), shock = $('.hp--shock', fig);
     const cl = (v) => Math.min(1, Math.max(0, v));
     const seg = (p, a, b) => cl((p - a) / (b - a));
     const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -83,12 +83,11 @@
       if (desk) p = (72 - pin.getBoundingClientRect().top) / 900;
       else p = scrollY / Math.max(600, $('.hero').offsetHeight - fig.offsetHeight - 80);
       p = cl(p);
-      first.style.setProperty('--w', `${ease(seg(p, .04, .28)) * 118 - 18}%`);
-      back.style.opacity = 1 - seg(p, .3, .4);
-      const h = ease(seg(p, .3, .68));
+      first.style.opacity = p > .02 ? 0 : 1;
+      const h = ease(seg(p, .05, .55));
       hair.style.transform = `translateY(${-h * 105}%) rotate(${-h * 4}deg)`;
       hair.style.opacity = 1 - seg(h, .7, 1);
-      shock.style.opacity = ease(seg(p, .72, .86));
+      shock.style.opacity = ease(seg(p, .64, .8));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
     addEventListener('scroll', ask, { passive: true });
